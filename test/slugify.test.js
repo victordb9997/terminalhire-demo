@@ -11,6 +11,11 @@ test('collapses runs of separators into a single hyphen', () => {
   assert.equal(slugify('Multiple   spaces'), 'multiple-spaces');
 });
 
+test('supports a custom separator', () => {
+  assert.equal(slugify('Hello, World!', '_'), 'hello_world');
+  assert.equal(slugify('  spaced  out  ', '_'), 'spaced_out');
+});
+
 test('trims leading and trailing hyphens', () => {
   assert.equal(slugify('  spaced out  '), 'spaced-out');
   assert.equal(slugify('Trailing punctuation!!!'), 'trailing-punctuation');
